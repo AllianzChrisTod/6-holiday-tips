@@ -1631,10 +1631,12 @@ function startAudio(){
 }
 
 // Browsers block audio until a user gesture, so we try immediately (works in
-// a few contexts) and also arm the very first click/tap/keypress anywhere on
-// the page to start it, so sound begins the moment the page is used.
+// a few contexts) and also arm the very first interaction anywhere on the
+// page to start it. 'touchend'/'click' are used rather than 'touchstart'
+// because iOS Safari in particular often only honours a completed tap or
+// click as a genuine gesture, not the earlier touchstart.
 startAudio();
-['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+['pointerdown', 'keydown', 'touchend', 'click'].forEach(evt => {
   document.addEventListener(evt, startAudio, { once: true, passive: true });
 });
 
